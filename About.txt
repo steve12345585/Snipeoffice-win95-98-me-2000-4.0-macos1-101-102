@@ -1,0 +1,3 @@
+Word Processor will be built from AbiWord 1.1.4
+Calc will be from scratch 
+Draw will be based on  GrafX2

@@ -1,0 +1,16 @@
+*.bak
+.*.sw?
+
+# /
+/gfx2.ini
+/gfx2.cfg
+/message.txt
+/stdout.txt
+/stderr.txt
+/obj
+/bin/grafx2*
+
+/src/version.c
+/src/*.tgz
+/src/Grafx2.app
+/src/.*.cache

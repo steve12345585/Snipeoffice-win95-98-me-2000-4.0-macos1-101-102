@@ -1,0 +1,7 @@
+GNUmakefile.in
+GNUmakefile
+abi_ver.cpp
+.deps
+AbiWord_d
+AbiWord_s
+AbiWord-2.0
