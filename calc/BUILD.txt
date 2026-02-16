@@ -1,0 +1,45 @@
+# Building SnipeCalc for Windows 95
+
+## Requirements
+
+- Microsoft Visual C++ 6.0 (or compatible)
+- Windows 95 SDK (or Windows 98 SDK)
+- unicows.dll (for UTF-8 BOM support)
+
+## Building with MSVC 6.0
+
+1. Open Visual Studio 6.0
+2. Create a new Win32 Application project
+3. Add all source files from `src/` directory
+4. Set project settings:
+   - C/C++ -> Code Generation -> Use run-time library: Multithreaded (/MT)
+   - Linker -> Input -> Additional Dependencies: user32.lib gdi32.lib
+5. Build the project
+
+## Building with Command Line (MSVC)
+
+```cmd
+cd calc
+nmake -f Makefile
+```
+
+## Building with Watcom C (Alternative)
+
+Watcom C is more compatible with true Windows 95:
+
+```cmd
+wcl386 -bw -bt=win95 -l=win95 src\*.c
+```
+
+## Notes
+
+- The code is written in C (not C++) for maximum Windows 95 compatibility
+- Uses only Win32 API - no MFC, no ATL
+- Memory model: 32-bit flat
+- Target: Windows 95 OSR2 or later (for better stability)
+
+## Testing on Windows 95
+
+1. Copy `snipcalc.exe` to Windows 95 machine
+2. Copy `unicows.dll` to same directory or Windows\System32
+3. Run the application

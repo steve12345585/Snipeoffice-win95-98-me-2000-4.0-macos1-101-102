@@ -1,0 +1,119 @@
+# Building SnipeCalc with zlib Support
+
+## Prerequisites
+
+1. **zlib Source Code**: Download from http://www.zlib.net/
+   - Recommended version: 1.1.4 or later
+   - Extract to `calc/3rdparty/zlib/`
+
+2. **Required zlib Files**:
+   - `zlib.h` (header file)
+   - Source files:
+     - `adler32.c`
+     - `compress.c`
+     - `crc32.c`
+     - `deflate.c`
+     - `inflate.c`
+     - `inftrees.c`
+     - `inffast.c`
+     - `trees.c`
+     - `uncompr.c`
+     - `zutil.c`
+
+## Directory Structure
+
+```
+calc/
+├── 3rdparty/
+│   └── zlib/
+│       ├── zlib.h
+│       ├── adler32.c
+│       ├── compress.c
+│       ├── crc32.c
+│       ├── deflate.c
+│       ├── inflate.c
+│       ├── inftrees.c
+│       ├── inffast.c
+│       ├── trees.c
+│       ├── uncompr.c
+│       └── zutil.c
+├── src/
+│   └── ...
+└── Makefile
+```
+
+## Building with MSVC 6.0
+
+1. Open Visual Studio 6.0
+2. Open/create SnipeCalc project
+3. Add zlib source files to project:
+   - Right-click project → Add Files
+   - Select all `.c` files from `calc/3rdparty/zlib/`
+4. Set include path:
+   - Project Settings → C/C++ → Preprocessor
+   - Additional include directories: `calc/3rdparty/zlib`
+5. Build project
+
+## Building with Makefile
+
+The Makefile is already configured to include zlib:
+
+```cmd
+cd calc
+nmake -f Makefile
+```
+
+The Makefile will:
+- Compile all zlib source files
+- Link them with SnipeCalc
+- Include zlib header path
+
+## Windows 95 Compatibility
+
+zlib 1.1.4+ is fully compatible with Windows 95:
+- Uses only standard C library
+- No modern Windows APIs
+- Can be statically linked
+- Small memory footprint (~100KB compiled)
+
+## Testing zlib Integration
+
+After building, test ODS import:
+
+1. Create a spreadsheet in LibreOffice Calc
+2. Add some data and formulas
+3. Save as `.ods` (default uses deflate compression)
+4. Open in SnipeCalc
+5. Verify:
+   - Cells are imported correctly
+   - Formulas are converted
+   - No errors during import
+
+## Troubleshooting
+
+### Error: Cannot find zlib.h
+- Ensure zlib source is in `calc/3rdparty/zlib/`
+- Check include path in project settings
+
+### Error: Unresolved external symbol (zlib functions)
+- Ensure all zlib `.c` files are compiled
+- Check that zlib objects are linked
+
+### ODS import fails
+- Verify zlib is compiled and linked
+- Check that ODS file uses deflate compression (most do)
+- Try with a simple ODS file first
+
+## Alternative: Pre-compiled zlib
+
+If compiling zlib is problematic, you can:
+1. Download pre-compiled zlib for Windows
+2. Link with `zlib.lib` instead of compiling source
+3. Ensure it's Windows 95 compatible version
+
+## Notes
+
+- zlib is required for ODS import (deflate decompression)
+- Without zlib, only uncompressed ZIP entries work
+- Most ODS files use deflate compression
+- zlib adds ~100KB to executable size
